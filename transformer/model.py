@@ -6,6 +6,9 @@ from decoder import Decoder
 from positional_encoding import Positional_Encoding
 
 class Transformer(nn.Module):
+    '''
+    Implements the full Transformer model
+    '''
     def __init__(self, src_vocab_size, tgt_vocab_size, d_model, d_ff, d_k, d_v, n_heads, N, max_seq_len = 512):
         super().__init__()
 
