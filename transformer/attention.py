@@ -31,18 +31,18 @@ class Multi_Head_Attention:
     '''
     Implements a Multi-Head Attention Block
     '''
-    def __init__(self, d_model, d_k, d_v, n_head):
+    def __init__(self, d_model, d_k, d_v, n_heads):
         super().__init__()
 
-        assert d_model % n_head == 0, "Please make sure n_head divides d_model"
+        assert d_model % n_heads == 0, "Please make sure n_heads divides d_model"
 
-        self.n_head = n_head
+        self.n_heads = n_heads
         
-        self.W_o = nn.Linear(n_head * d_v, d_model)
+        self.W_o = nn.Linear(n_heads * d_v, d_model)
 
         self.heads = nn.ModuleList()
 
-        for _ in range(n_head):
+        for _ in range(n_heads):
             self.heads.append(
                 Attention_Head(d_model, d_k)
             )
