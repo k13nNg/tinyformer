@@ -16,12 +16,12 @@ class Encoder(nn.Module):
         self.mha = Multi_Head_Attention(d_model, d_k, d_v, n_heads)
         
         # use separate layer norms to avoid sharing gradients
-        self.layer_norm1 = LayerNorm(d_model)
-        self.layer_norm2 = LayerNorm(d_model)
+        self.layer_norm_1 = LayerNorm(d_model)
+        self.layer_norm_2 = LayerNorm(d_model)
 
         self.feed_forward = Feed_Forward_Network(d_model, d_ff)
 
     def forward(self, x):
-        first_block = self.layer_norm1(x + self.mha(x))
+        first_block = self.layer_norm_1(x + self.mha(x))
 
-        return self.layer_norm2(first_block + self.feed_forward(first_block))
+        return self.layer_norm_2(first_block + self.feed_forward(first_block))
