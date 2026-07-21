@@ -1,9 +1,9 @@
 import torch 
 import torch.nn as nn
 
-from attention import Masked_Multi_Head_Attention, Cross_Multi_Head_Attention
-from normalization import LayerNorm
-from feed_forward import Feed_Forward_Network
+from .attention import Masked_Multi_Head_Attention, Cross_Multi_Head_Attention
+from .normalization import LayerNorm
+from .feed_forward import Feed_Forward_Network
 
 class Decoder(nn.Module):
     '''

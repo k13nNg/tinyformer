@@ -1,52 +1,63 @@
-from datasets import load_dataset, Dataset
-from vocab import Vocabulary
-import spacy 
+from dataset import get_data, PAD_IDX
+from transformer.model import Transformer
 import torch
+import torch.nn as nn
 
-nlp_en = spacy.load("en_core_web_sm")
-nlp_de = spacy.load("de_core_news_sm")
+train_loader, val_loader, en_vocab, de_vocab = get_data(batch_size = 64)
 
-def tokenize_en(text):
-    '''
-    Tokenize English texts
-    '''
-    return [tok.text.lower() for tok in nlp_en.tokenizer(text)]
+model = Transformer(
+    src_vocab_size=len(en_vocab),
+    tgt_vocab_size=len(de_vocab),
+    d_model=256,
+    d_ff=512,
+    d_k=32,
+    d_v=32,
+    n_heads=8,
+    N=3
+)
 
-def tokenize_de(text):
-    '''
-    Tokenize German texts
-    '''
-    return [tok.text.lower() for tok in nlp_de.tokenizer(text)]
+criterion = nn.CrossEntropyLoss(ignore_index=PAD_IDX)
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-4, betas=(0.9, 0.98), eps=1e-9)
 
+EPOCHS = 20
 
-# load dataset
-ds = load_dataset("bentrevett/multi30k")
+for epoch in range(EPOCHS):
+    # --- Training ---
+    model.train()
+    train_loss = 0
 
-train_data, val_data, test_data = ds["train"], ds["validation"], ds['test']
+    for src, tgt in train_loader:
+        # teacher force => accelerates training
+        tgt_input = tgt[:, :-1]
+        tgt_expected = tgt[:, 1:]
 
-train_en, train_de = train_data['en'], train_data['de']
+        output = model(src, tgt_input)
 
-train_en_tokens = [tokenize_en(s) for s in train_en]
-train_de_tokens = [tokenize_de(s) for s in train_de]
+        loss = criterion(output.reshape(-1, output.size(-1)), tgt_expected.reshape(-1))
 
-en_vocab = Vocabulary(min_freq=2)
-de_vocab = Vocabulary(min_freq=2)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
 
-en_vocab.build(train_en_tokens)
-de_vocab.build(train_de_tokens) 
+        train_loss += loss.item()
 
-class Translation_Dataset(Dataset):
-    def __init__(self, src_sentences, tgt_sentences, src_vocab, tgt_vocab):
-        self.src_sentences = src_sentences    
-        self.tgt_sentences = tgt_sentences
-        self.src_vocab = src_vocab
-        self.tgt_vocab = tgt_vocab
+    # --- Validation ---
+    model.eval()
+    val_loss = 0
 
-    def __len__(self):
-        return len(self.src_sentences)
+    with torch.no_grad():
+        for src, tgt in val_loader:
+            tgt_input = tgt[:, :-1]
+            tgt_expected = tgt[:, 1:]
 
-    def __getitem__(self, idx):
-        src = self.src_vocab.encode(self.src_sentences[idx])  # [1, 54, 203, 87, 2]
-        tgt = self.tgt_vocab.encode(self.tgt_sentences[idx])  # [1, 12, 98, 45, 2]
+            output = model(src, tgt_input)
 
-        return torch.tensor(src), torch.tensor(tgt)
+            loss = criterion(output.reshape(-1, output.size(-1)), tgt_expected.reshape(-1))
+
+            val_loss += loss.item()
+
+    # --- Print ---
+    avg_train_loss = train_loss / len(train_loader)
+    avg_val_loss = val_loss / len(val_loader)
+
+    print(f"Epoch {epoch + 1} | Train Loss: {avg_train_loss:.4f} | Val Loss: {avg_val_loss:.4f}")
