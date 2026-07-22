@@ -1,16 +1,16 @@
 import torch 
 import torch.nn as nn
 
-from attention import Masked_Multi_Head_Attention, Cross_Multi_Head_Attention
-from normalization import LayerNorm
-from feed_forward import Feed_Forward_Network
+from .attention import Masked_Multi_Head_Attention, Cross_Multi_Head_Attention
+from .normalization import LayerNorm
+from .feed_forward import Feed_Forward_Network
 
 class Decoder(nn.Module):
     '''
     Implements the Decoder block
     '''
 
-    def __init__(self, d_model, d_k, d_ff, d_v, n_heads):
+    def __init__(self, d_model, d_ff, d_k, d_v, n_heads):
         super().__init__()
 
         self.mmha = Masked_Multi_Head_Attention(d_model, d_k, d_v, n_heads)

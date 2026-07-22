@@ -1,9 +1,9 @@
 import torch
 import torch.nn as nn
 
-from encoder import Encoder
-from decoder import Decoder
-from positional_encoding import Positional_Encoding
+from .encoder import Encoder
+from .decoder import Decoder
+from .positional_encoding import Positional_Encoding
 
 class Transformer(nn.Module):
     '''
