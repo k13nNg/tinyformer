@@ -10,7 +10,7 @@ class Decoder(nn.Module):
     Implements the Decoder block
     '''
 
-    def __init__(self, d_model, d_k, d_ff, d_v, n_heads):
+    def __init__(self, d_model, d_ff, d_k, d_v, n_heads):
         super().__init__()
 
         self.mmha = Masked_Multi_Head_Attention(d_model, d_k, d_v, n_heads)

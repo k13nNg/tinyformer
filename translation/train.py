@@ -5,6 +5,9 @@ import torch.nn as nn
 
 train_loader, val_loader, en_vocab, de_vocab = get_data(batch_size = 64)
 
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+print(f"Using device: {device}")
+
 model = Transformer(
     src_vocab_size=len(en_vocab),
     tgt_vocab_size=len(de_vocab),
@@ -14,12 +17,14 @@ model = Transformer(
     d_v=32,
     n_heads=8,
     N=3
-)
+).to(device)
 
 criterion = nn.CrossEntropyLoss(ignore_index=PAD_IDX)
 optimizer = torch.optim.Adam(model.parameters(), lr=1e-4, betas=(0.9, 0.98), eps=1e-9)
 
 EPOCHS = 20
+
+
 
 for epoch in range(EPOCHS):
     # --- Training ---
@@ -27,6 +32,8 @@ for epoch in range(EPOCHS):
     train_loss = 0
 
     for src, tgt in train_loader:
+        src = src.to(device)
+        tgt = tgt.to(device)
         # teacher force => accelerates training
         tgt_input = tgt[:, :-1]
         tgt_expected = tgt[:, 1:]
@@ -47,6 +54,9 @@ for epoch in range(EPOCHS):
 
     with torch.no_grad():
         for src, tgt in val_loader:
+            src = src.to(device)
+            tgt = tgt.to(device)
+            
             tgt_input = tgt[:, :-1]
             tgt_expected = tgt[:, 1:]
 
