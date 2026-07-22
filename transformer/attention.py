@@ -8,7 +8,7 @@ def attention(Q, K, V, mask = None):
     '''
     d_k = Q.size(-1)
 
-    scores = Q @ K.T / math.sqrt(d_k)
+    scores = Q @ K.transpose(-2, -1) / math.sqrt(d_k)
 
     # if computing attention in Masked Multi-Head Attention
     if mask is not None:

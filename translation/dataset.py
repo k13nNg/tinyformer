@@ -75,3 +75,4 @@ def get_data(batch_size=64):
     val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False, collate_fn=collate_fn)
 
     return train_loader, val_loader, en_vocab, de_vocab
+

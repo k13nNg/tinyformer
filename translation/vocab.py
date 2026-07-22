@@ -11,6 +11,9 @@ class Vocabulary:
         self.index = 4
         self.min_freq = min_freq
 
+    def __len__(self):
+        return len(self.t2i)
+
     def build(self, tokenized_sentences):
         # 1. Count frequency of every token across all sentences
         # 2. For tokens with freq >= min_freq, add to dictionaries

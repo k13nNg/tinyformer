@@ -1,7 +1,7 @@
-from attention import Multi_Head_Attention
-from normalization import LayerNorm
-from positional_encoding import Positional_Encoding
-from feed_forward import Feed_Forward_Network
+from .attention import Multi_Head_Attention
+from .normalization import LayerNorm
+from .positional_encoding import Positional_Encoding
+from .feed_forward import Feed_Forward_Network
 
 import torch.nn as nn
 

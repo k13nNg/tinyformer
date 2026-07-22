@@ -1,0 +1,4 @@
+.vscode/
+submit_job.sh
+slurm_output_logs/
+__pycache__/
