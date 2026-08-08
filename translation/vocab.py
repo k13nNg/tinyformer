@@ -61,3 +61,5 @@ class Vocabulary:
                 pass
             else:
                 token_list.append(token)
+
+        return token_list

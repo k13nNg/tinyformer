@@ -1,4 +1,4 @@
-from dataset import get_data, PAD_IDX
+from .dataset import get_data, PAD_IDX
 from transformer.model import Transformer
 import torch
 import torch.nn as nn

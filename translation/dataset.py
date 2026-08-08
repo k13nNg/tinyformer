@@ -1,7 +1,7 @@
 from datasets import load_dataset
 from torch.utils.data import Dataset, DataLoader
 from torch.nn.utils.rnn import pad_sequence
-from vocab import Vocabulary
+from .vocab import Vocabulary
 import spacy
 import torch
 
