@@ -54,7 +54,7 @@ def load_model():
         N=6
     ).to(device)
 
-    model.load_state_dict(torch.load('best_model.pt', map_location=device))
+    model.load_state_dict(torch.load('best_transformer.pt', map_location=device))
     return model, en_vocab, de_vocab, device
 
 model, en_vocab, de_vocab, device = load_model()
