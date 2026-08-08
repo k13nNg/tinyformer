@@ -17,7 +17,7 @@ transformer/
 └── model.py                # Full encoder-decoder transformer
 ```
 
-**Model config:** `d_model=256`, `d_ff=512`, `d_k=32`, `d_v=32`, `n_heads=8`, `N=3` layers.
+**Model config:** `d_model=256`, `d_ff=1024`, `d_k=32`, `d_v=32`, `n_heads=8`, `N=6` layers.
 
 ## Translation App
 
