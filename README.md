@@ -21,7 +21,7 @@ transformer/
 
 ## Translation App
 
-The translation app serves as a demo that the transformer implementation works and can produce comprehensible results. The model was trained on a MacBook Pro M2 — no cloud GPUs required.
+The translation app serves as a demo that the transformer implementation works and can produce comprehensible results.
 
 A Streamlit app for interactive English → German translation.
 
