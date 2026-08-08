@@ -1,11 +1,3 @@
-<<<<<<< Updated upstream:translation/test.py
-import spacy
-nlp = spacy.load("en_core_web_sm")
-import en_core_web_sm
-nlp = en_core_web_sm.load()
-doc = nlp("This is a sentence.")
-print([(w.text, w.pos_) for w in doc])
-=======
 from .dataset import get_data, tokenize_en, tokenize_de
 from datasets import load_dataset
 from transformer.model import Transformer
@@ -28,7 +20,7 @@ model = Transformer(
     d_k=32,
     d_v=32,
     n_heads=8,
-    N=3
+    N=6
 ).to(device)
 
 model.load_state_dict(torch.load('best_model.pt', map_location=device))
@@ -84,4 +76,3 @@ for src_sentence, tgt_sentence in zip(test_en_tokens, test_de_tokens):
 
 score = corpus_bleu(references, predictions)
 print(f"BLEU: {score:.4f}") # BLEU: 0.2127
->>>>>>> Stashed changes:translation/eval.py

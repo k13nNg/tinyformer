@@ -12,18 +12,21 @@ model = Transformer(
     src_vocab_size=len(en_vocab),
     tgt_vocab_size=len(de_vocab),
     d_model=256,
-    d_ff=512,
+    d_ff=1024,
     d_k=32,
     d_v=32,
     n_heads=8,
-    N=3
+    N=6
 ).to(device)
 
 criterion = nn.CrossEntropyLoss(ignore_index=PAD_IDX)
 optimizer = torch.optim.Adam(model.parameters(), lr=1e-4, betas=(0.9, 0.98), eps=1e-9)
 
-EPOCHS = 20
+EPOCHS = 100
+EARLY_STOPPING_THRESHOLD = 10
 
+best_val_loss = float("inf")
+counter = 0
 
 
 for epoch in range(EPOCHS):
@@ -71,3 +74,17 @@ for epoch in range(EPOCHS):
     avg_val_loss = val_loss / len(val_loader)
 
     print(f"Epoch {epoch + 1} | Train Loss: {avg_train_loss:.4f} | Val Loss: {avg_val_loss:.4f}")
+
+    if avg_val_loss < best_val_loss:
+        best_val_loss = avg_val_loss
+        torch.save(model.state_dict(), "best_transformer.pt")
+        counter = 0
+
+        print("Saved new best model!")
+
+    else:
+        counter += 1
+
+    if counter > EARLY_STOPPING_THRESHOLD:
+        print("--- Stopping early as validation loss stopped increasing ---")
+        break

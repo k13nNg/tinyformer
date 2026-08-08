@@ -47,11 +47,11 @@ def load_model():
         src_vocab_size=len(en_vocab),
         tgt_vocab_size=len(de_vocab),
         d_model=256,
-        d_ff=512,
+        d_ff=1024,
         d_k=32,
         d_v=32,
         n_heads=8,
-        N=3
+        N=6
     ).to(device)
 
     model.load_state_dict(torch.load('best_model.pt', map_location=device))
