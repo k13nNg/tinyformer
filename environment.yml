@@ -1,0 +1,16 @@
+name: gpu-env
+channels:
+  - defaults
+dependencies:
+  - python=3.10
+  - typing_extensions
+  - sympy
+  - tqdm
+  - huggingface_hub
+  - intel-openmp
+  - mkl
+  - mkl-service
+  - libstdcxx-ng
+  - faiss-cpu
+  - numpy[version='<2']
+prefix: /work/k2nguyen/.conda/envs/gpu-env
